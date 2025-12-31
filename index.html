@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>استبيان</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <div class="card">
+            <div class="survey-header">
+                <h1>خلينا نعرفك أفضل 👌</h1>
+                <p class="subtitle">
+                    نعمل على تحسين تجربة التسوق المحلي للإكسسوارات والعناية الشخصية في حلفا الجديدة.
+                    رأيك مهم جدًا لمساعدتنا على تقديم تجربة أفضل لك وللآخرين.
+                </p>
+
+                <p class="highlight">✨ كل إجابة منك تساعدنا في تصميم تجربة تسوق سلسة وممتعة!</p>
+            </div>
+
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <form id="surveyForm">
+
+                <!-- STEP 1: معلومات العميل -->
+                <div class="step step-active">
+                    <h2>👤 معلوماتك</h2>
+                    <div class="field">
+                        <label>الاسم الكامل</label>
+                        <input type="text" name="full_name" placeholder="اكتب اسمك الكامل" required>
+                    </div>
+                    <div class="field">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" name="email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="field">
+                        <label>رقم واتساب</label>
+                        <input type="text" name="whatsapp" placeholder="مثال: 0912345678" required>
+                    </div>
+                    <div class="field">
+                        <label>الدولة</label>
+                        <input type="text" name="country" value="السودان" readonly required>
+                    </div>
+                    <div class="field">
+                        <label>الولاية</label>
+                        <select name="state" required>
+                            <option value="">اختر الولاية</option>
+                            <option>كسلا</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>الجنس</label>
+                        <select name="gender" required>
+                            <option value="">اختر</option>
+                            <option>ذكر</option>
+                            <option>أنثى</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>العمر</label>
+                        <select name="age_range" required>
+                            <option value="">اختر</option>
+                            <option>أقل من 18</option>
+                            <option>18 – 24</option>
+                            <option>25 – 34</option>
+                            <option>35 – 44</option>
+                            <option>45+</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>الحالة</label>
+                        <select name="status" required>
+                            <option value="">اختر</option>
+                            <option>طالب</option>
+                            <option>موظف</option>
+                            <option>عمل حر</option>
+                            <option>لا أعمل حاليًا</option>
+                        </select>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="nextBtn">التالي ➡</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: سلوك الشراء -->
+                <div class="step">
+                    <h2>🛒 سلوك الشراء</h2>
+                    <div class="field">
+                        <label>هل تشتري إكسسوارات أو منتجات عناية شخصية؟</label>
+                        <select name="buying_habit" required>
+                            <option value="">اختر</option>
+                            <option>نعم باستمرار</option>
+                            <option>أحيانًا</option>
+                            <option>نادرًا</option>
+                            <option>لا</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>من أين تشتري غالبًا؟</label>
+                        <select name="buying_source" data-other required>
+                            <option value="">اختر</option>
+                            <option>محلات محلية</option>
+                            <option>أشخاص عبر واتساب / فيسبوك</option>
+                            <option>من السفر</option>
+                            <option>متاجر أونلاين داخل السودان</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                        <input class="other-input" name="buying_source_other" placeholder="اذكر من أين">
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="prevBtn">⬅ السابق</button>
+                        <button type="button" class="nextBtn">التالي ➡</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: المتجر الإلكتروني والتوصيل -->
+                <div class="step">
+                    <h2>🌐 المتجر الإلكتروني & 🚚 التوصيل</h2>
+                    <div class="field">
+                        <label>ما رأيك في الشراء من المتاجر الإلكترونية داخل السودان؟</label>
+                        <select name="ecommerce_opinion" required>
+                            <option value="">اختر</option>
+                            <option>أفضلها</option>
+                            <option>مقبولة لكن بحذر</option>
+                            <option>لا أثق بها</option>
+                            <option>لم أجرب</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>ما أكبر شيء يمنعك من الشراء أونلاين؟</label>
+                        <select name="ecommerce_blocker" data-other required>
+                            <option value="">اختر</option>
+                            <option>عدم الثقة</option>
+                            <option>جودة المنتج</option>
+                            <option>التوصيل</option>
+                            <option>عدم وضوح المتجر</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                        <input class="other-input" name="ecommerce_blocker_other" placeholder="اذكر السبب">
+                    </div>
+                    <div class="field">
+                        <label>أي طريقة توصيل تفضل؟</label>
+                        <select name="delivery_preference" required>
+                            <option value="">اختر</option>
+                            <option>توصيل للمنزل</option>
+                            <option>الاستلام من نقطة قريبة</option>
+                            <option>لا فرق</option>
+                        </select>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="prevBtn">⬅ السابق</button>
+                        <button type="button" class="nextBtn">التالي ➡</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: نية الشراء -->
+                <div class="step">
+                    <h2>🟢 نية الشراء</h2>
+                    <div class="field">
+                        <label>لو تم فتح متجر إلكتروني محلي موثوق داخل حلفا الجديدة، هل ستشتري منه؟</label>
+                        <select name="purchase_intent" required>
+                            <option value="">اختر</option>
+                            <option>نعم بالتأكيد</option>
+                            <option>ربما</option>
+                            <option>لا</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>ما الشيء الذي يجب توفره لتشتري بدون تردد؟</label>
+                        <textarea name="purchase_condition" rows="4" required></textarea>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="prevBtn">⬅ السابق</button>
+                        <button type="button" class="nextBtn">التالي ➡</button>
+                    </div>
+                </div>
+
+                <!-- STEP 5: الأسئلة الاختيارية + السؤال الذهبي -->
+                <div class="step">
+                    <h2>✨ أسئلة إضافية</h2>
+                    <div class="field">
+                        <label>أين تقضي أغلب وقتك على الإنترنت؟</label>
+                        <select name="online_platform" required>
+                            <option value="">اختر</option>
+                            <option>إنستجرام</option>
+                            <option>تيك توك</option>
+                            <option>فيسبوك</option>
+                            <option>واتساب</option>
+                            <option>قليل الاستخدام</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>متى غالبًا تشتري هذه المنتجات؟</label>
+                        <select name="purchase_timing" required>
+                            <option value="">اختر</option>
+                            <option>لنفسي</option>
+                            <option>كهدية</option>
+                            <option>في المناسبات فقط</option>
+                            <option>حسب الحاجة</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>ما أكبر مشكلة تواجهك حاليًا عند شراء الإكسسوارات أو منتجات العناية الشخصية؟</label>
+                        <textarea name="main_problem" rows="4" required></textarea>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="prevBtn">⬅ السابق</button>
+                        <button type="submit" id="submitBtn">إرسال</button>
+                    </div>
+                </div>
+
+                <p id="status"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

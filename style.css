@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    background: #f4f4f4;
+    font-family: "Segoe UI", Tahoma;
+    color: #2B2B2B;
+}
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 50px 15px;
+}
+
+.card {
+    background: #fff;
+    max-width: 750px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    transition: 0.3s transform;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+h2 {
+    margin-top: 25px;
+    font-size: 18px;
+    color: #2B2B2B;
+    border-bottom: 2px solid #F7931E;
+    padding-bottom: 6px;
+}
+
+.field {
+    margin-top: 15px;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cdcdcd;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s border-color;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #F7931E;
+}
+
+.other-input {
+    display: none;
+    margin-top: 10px;
+}
+
+button {
+    background: #F7931E;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s background;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #e28318;
+}
+
+button:disabled {
+    background: #cdcdcd;
+    cursor: not-allowed;
+}
+
+#status {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #2B2B2B;
+    font-weight: 500;
+}
+
+/* Steps */
+.step {
+    display: none;
+}
+
+.step-active {
+    display: block;
+}
+
+/* Buttons container */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    background: #cdcdcd;
+    height: 10px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 10px;
+    width: 0%;
+    background: #F7931E;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
